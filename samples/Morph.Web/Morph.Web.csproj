@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsPackable>false</IsPackable>
+    <WarnOnPackingNonPackableProject>false</WarnOnPackingNonPackableProject>
     <RootNamespace>Sunmeat.Morph.Samples.Web</RootNamespace>
   </PropertyGroup>
   <ItemGroup>

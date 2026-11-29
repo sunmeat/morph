@@ -19,7 +19,7 @@ app.MapPatch("/profile/preview", (JsonElement request) =>
     }
     catch (MorphException error)
     {
-        return Results.BadRequest(error.Diagnostic);
+        return Results.BadRequest(new { error.Diagnostic.Code, error.Diagnostic.Path, error.Diagnostic.Message });
     }
 });
 app.Run();

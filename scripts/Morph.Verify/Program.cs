@@ -62,8 +62,14 @@ static void CheckReadmes(string root, string version)
         Need(markdown.Contains(blob + files.Single(other => other != file), StringComparison.Ordinal), $"{file} is missing its language switch.");
         Need(Regex.Matches(markdown, @"Support_development[^\n]*\]\(https://sunmeat\.dev/support\)").Count == 2,
             $"{file} must contain two support buttons linked to sunmeat.dev/support.");
-        foreach (var fundingUrl in new[] { "https://www.patreon.com/sunmeat", "https://send.monobank.ua/2YRyvEGWAn" })
-            Need(markdown.Contains("](" + fundingUrl + ")", StringComparison.Ordinal), $"{file} is missing {fundingUrl}.");
+        foreach (var (label, url) in new[] { ("Patreon", "https://www.patreon.com/sunmeat"), ("Monobank", "https://send.monobank.ua/2YRyvEGWAn") })
+            Need(Regex.IsMatch(markdown, $@"\[!\[{label}\]\(https://img\.shields\.io/badge/[^)]+\)\]\({Regex.Escape(url)}\)"),
+                $"{file} is missing the {label} button linking to {url}.");
+        var ecosystem = file == "README.md" ? "## Sunmeat ecosystem" : "## Екосистема Sunmeat";
+        Need(markdown.Contains(ecosystem, StringComparison.Ordinal), $"{file} is missing the ecosystem section.");
+        foreach (var library in new[] { "Prism", "Pulse", "Guard", "Diff", "Morph" })
+            Need(markdown.Contains($"[Sunmeat.{library}](https://github.com/sunmeat/{library.ToLowerInvariant()})", StringComparison.Ordinal),
+                $"{file} is missing Sunmeat.{library} in the ecosystem section.");
         counts.Add(Regex.Matches(markdown, "(?m)^## ").Count);
         Console.WriteLine($"{file}: links, logos, support badges, version and Markdown checks passed.");
     }
