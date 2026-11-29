@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(MorphFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Morph</PackageId>
+    <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <Description>Change the shape. Keep the essence. Convention-based object mapping, conversion, cloning and protected updates for .NET.</Description>
+  </PropertyGroup>
+</Project>
