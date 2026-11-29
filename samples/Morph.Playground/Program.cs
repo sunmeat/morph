@@ -84,12 +84,12 @@ static string? Read(string label)
 static string Require(string label) => Read(label) ?? throw new IOException("No input is available.");
 static void Print<T>(T value) => Console.WriteLine(JsonSerializer.Serialize(value, new JsonSerializerOptions { WriteIndented = true }));
 
-file sealed class Member
+internal sealed class Member
 {
     public int Id { get; set; }
     public string Name { get; set; } = "";
     public Home Home { get; set; } = new();
     public bool Active { get; set; }
 }
-file sealed class Home { public string City { get; set; } = ""; }
-file sealed record MemberView(int Id, string Name, string HomeCity);
+internal sealed class Home { public string City { get; set; } = ""; }
+internal sealed record MemberView(int Id, string Name, string HomeCity);
