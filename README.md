@@ -18,9 +18,9 @@ Morph maps public .NET models, converts types, clones supported graphs and appli
 
 ## Install
 
-Version **1.0.0** is prepared for release. Build and install it locally before publication. [Packaging and publication](https://github.com/sunmeat/morph/blob/main/docs/publishing.md)
+Current release: **1.0.0**. Install from NuGet or build and install locally. [Packaging and publication](https://github.com/sunmeat/morph/blob/main/docs/publishing.md)
 
-After publication on NuGet.org, install this version using the .NET CLI.
+Install this version using the .NET CLI:
 
 ```shell
 dotnet add package Sunmeat.Morph --version 1.0.0
