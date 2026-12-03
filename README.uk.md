@@ -18,9 +18,9 @@ Morph зіставляє публічні моделі .NET, перетворю�
 
 ## Встановлення
 
-Версію **1.0.0** підготовлено до випуску. До публікації зберіть і встановіть пакет локально. [Пакування й публікація](https://github.com/sunmeat/morph/blob/main/docs/uk/publishing.md)
+Поточна опублікована версія — **1.0.0**. Пакет доступний на NuGet; також можна зібрати й установити його локально. [Пакування й публікація](https://github.com/sunmeat/morph/blob/main/docs/uk/publishing.md)
 
-Після публікації на NuGet.org установіть цю версію через .NET CLI.
+Встановіть цю версію через .NET CLI:
 
 ```shell
 dotnet add package Sunmeat.Morph --version 1.0.0
